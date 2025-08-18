@@ -7,6 +7,9 @@ import { styles } from '../styles'
 import { experiences } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
+import { useLanguage } from '../contexts/LanguageContext.jsx';
+import { translations } from '../utils/translations';
+import { getTranslatedExperiences } from '../constants/translations';
 
 const ExperienceCard = ({ experience }) => {
 
@@ -51,16 +54,20 @@ const ExperienceCard = ({ experience }) => {
 };
 
 const Experience = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
+  const translatedExperiences = getTranslatedExperiences(language);
+
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>What I have done so far</p>
-        <h2 className={styles.sectionHeadText}>Work & Education.</h2>
+        <p className={styles.sectionSubText}>{t.experience.subtitle}</p>
+        <h2 className={styles.sectionHeadText}>{t.experience.title}</h2>
       </motion.div>
 
       <div className="mt-20 flex flex-col">
         <VerticalTimeline>
-          {experiences.map((experience, index) => (
+          {translatedExperiences.map((experience, index) => (
             <ExperienceCard key={index} experience={experience}/>
           ))}
         </VerticalTimeline>

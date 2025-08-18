@@ -4,10 +4,21 @@ import { Link } from 'react-router-dom';
 import { styles } from '../styles';
 import { navLinks } from '../constants';
 import { logo, menu, close, } from '../assets';
+import { useLanguage } from '../contexts/LanguageContext.jsx';
+import { translations } from '../utils/translations';
 
 const Navbar = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
   const [active, setActive] = useState('');
   const [toggle, setToggle] = useState(false);
+
+  const translatedNavLinks = [
+    { id: "about", title: t.nav.about },
+    { id: "work", title: t.nav.work },
+    { id: "projects", title: t.nav.projects },
+    { id: "contact", title: t.nav.contact }
+  ];
  
   return (
     <nav 
@@ -28,7 +39,7 @@ const Navbar = () => {
         </p>
       </Link>
       <ul className='list-none hidden sm:flex flex-row gap-10'>
-        {navLinks.map((link) => (
+        {translatedNavLinks.map((link) => (
           <li
             key={link.id}
             className={`${
@@ -54,7 +65,7 @@ const Navbar = () => {
             <div className={`${!toggle ? 'hidden' : 'flex'} p-6 bg-gradient-to-r from-teal-800 to-black-100 absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}>
 
             <ul className='list-none flex justify-end items-start flex-col gap-4'>
-        {navLinks.map((link) => (
+        {translatedNavLinks.map((link) => (
           <li
             key={link.id}
             className={`${

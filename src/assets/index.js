@@ -29,6 +29,17 @@ import tesla from "./company/dragonhunter2_webicon.jpg";
 import carrent from "./Liqui-planer.jpg";
 import jobit from "./PLP-Art.jpg";
 import tripguide from "./ToDo-React.jpg";
+import xalli1 from "./projects/xalli1.jpg";
+import xalli2 from "./projects/xalli2.jpg";
+import xalli3 from "./projects/xalli3.jpg";
+import xalli4 from "./projects/xalli4.jpg";
+import xalli5 from "./projects/xalli5.jpg";
+import xalli6 from "./projects/xalli6.jpg";
+import xalli_cover from "./projects/xalli_cover.jpg";
+import teocalli_cover from "./projects/teocalli_cover.jpg";
+import teocalli1 from "./projects/teocalli1.jpg";
+import teocalli2 from "./projects/teocalli2.png";
+import armspeed from "./projects/armspeed.jpg";
 
 export {
   logo,
@@ -59,4 +70,15 @@ export {
   carrent,
   jobit,
   tripguide,
+  xalli1,
+  xalli2,
+  xalli3,
+  xalli4,
+  xalli5,
+  xalli6,
+  xalli_cover,
+  teocalli_cover,
+  teocalli1,
+  teocalli2,
+  armspeed,
 };

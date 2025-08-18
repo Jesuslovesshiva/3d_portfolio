@@ -2,8 +2,13 @@ import { motion } from "framer-motion";
 
 import { styles } from "../styles";
 import { ComputersCanvas } from "./canvas";
+import { useLanguage } from '../contexts/LanguageContext.jsx';
+import { translations } from '../utils/translations';
 
 const Hero = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section className={`relative w-full h-screen mx-auto`}>
       <div
@@ -14,7 +19,7 @@ const Hero = () => {
           <div className='w-1 sm:h-80 h-40 violet-gradient' />
         </div>
 
-        <div> <h1 className={`${styles.heroHeadText} text-white`}> Hi, I'm <span className="font-extrabold text-transparent text-7xl bg-clip-text bg-gradient-to-r from-purple-400 to-teal-600"> Daniel</span></h1> <p className={`${styles.heroSubText} mt-2 text-white-100`}>I develop user interfaces, <br className="sm:block hidden" /> prededictive project managment tools &nbsp; <br className="sm:block hidden" /> and web applications. </p> </div>
+        <div> <h1 className={`${styles.heroHeadText} text-white`}> {t.hero.greeting} <span className="font-extrabold text-transparent text-7xl bg-clip-text bg-gradient-to-r from-purple-400 to-teal-600"> {t.hero.name}</span></h1> <p className={`${styles.heroSubText} mt-2 text-white-100`}>{t.hero.description} </p> </div>
         
       </div>
 
