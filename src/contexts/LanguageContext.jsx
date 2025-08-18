@@ -12,12 +12,12 @@ export const useLanguage = () => {
 
 export const LanguageProvider = ({ children }) => {
   const [language, setLanguage] = useState(() => {
-    // Check localStorage first, then browser language, fallback to English
+    // Check localStorage first, then browser language, fallback to German
     const savedLang = localStorage.getItem('portfolio-language');
     if (savedLang) return savedLang;
     
     const browserLang = navigator.language.toLowerCase();
-    return browserLang.startsWith('de') ? 'de' : 'en';
+    return browserLang.startsWith('en') ? 'en' : 'de';
   });
 
   useEffect(() => {

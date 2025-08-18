@@ -5,7 +5,7 @@ import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 import CanvasLoader from "../Loader";
 
 const Computers = ({ isMobile }) => {
-  const computer = useGLTF("./desktop_pc/scene.gltf");
+  const coffee = useGLTF("./coffee/scene.gltf");
 
   return (
     <mesh>
@@ -20,9 +20,9 @@ const Computers = ({ isMobile }) => {
       />
       <pointLight intensity={1} />
       <primitive
-        object={computer.scene}
-        scale={isMobile ? 0.5 : 0.7}
-        position={isMobile ? [0, -2, -2.2] : [0, -2.4, -1.5]}
+        object={coffee.scene}
+        scale={isMobile ? 0.015 : 0.02}
+        position={isMobile ? [1, -2, -2.2] : [1.5, -2.4, -1.5]}
         rotation={[-0.01, -0.2, -0.1]}
       />
     </mesh>
